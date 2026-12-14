@@ -1,5 +1,7 @@
 # 跟 AI 干活的五条规矩（working protocol）
 
+[![protocol-lint](https://github.com/w2h5b92hbc-lgtm/ai-working-protocol/actions/workflows/lint.yml/badge.svg)](https://github.com/w2h5b92hbc-lgtm/ai-working-protocol/actions/workflows/lint.yml)
+
 > 一套让人和 AI 少返工的协作规则。原创者：纪东翔（UU 跑腿区域运营）。MIT 协议，随便抄。
 >
 > 出身：这些规矩不是想出来的，是被返工逼出来的。AI 反复给错结果，多半不是它笨，而是**我没把目标说清、它没拿证据交差、规则越写越长却没人执行**。
