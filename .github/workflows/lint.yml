@@ -1,0 +1,24 @@
+name: protocol-lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 检查协议文档本身
+        run: python3 scripts/protocol_lint.py SKILL.md README.md rules/boss-protocol.mdc
+      - name: 反例必须被拦住（自测）
+        run: |
+          set +e
+          printf '本次交付已全面赋能一线，形成闭环抓手。\n' | python3 scripts/protocol_lint.py -
+          code=$?
+          if [ "$code" -ne 1 ]; then echo "反例没被拦住，检查失效"; exit 1; fi
+          echo "反例已被拦住（退出码 1），检查有效"
